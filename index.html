@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños! 🎉</title>
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<div class="contenedor">
+  <div class="titulo">🎂 ¡Feliz Cumpleaños, Nombre! 🎉</div>
+  <div class="subtitulo">Un regalito especial para ti ✨</div>
+
+  <div class="tarjeta">
+    <h2>🎵 Música de fondo</h2>
+    <audio id="reproductor" controls loop ></audio>
+  </div>
+
+  <div class="tarjeta">
+    <h2>📸 Fotos especiales</h2>
+    <button class="boton-accion" id="btnAbrir">Abrir la baraja</button>
+    <div class="baraja-contenedor" id="baraja"></div>
+    <div class="pista">Haz clic en el botón para repartir las cartas, luego toca cada carta para verla en grande. Para cambiar las fotos, edita <code>CONFIG.fotos</code> en el código.</div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>💌 Mensaje</h2>
+    <p class="mensaje" contenteditable="true" spellcheck="false">
+      En este día tan especial, quiero desearte toda la felicidad del mundo.
+      Que este nuevo año de vida esté lleno de alegrías, sueños cumplidos
+      y momentos inolvidables junto a las personas que quieres, y espero que nuestra amistad dure mucho. ¡Feliz cumpleaños! 🎈🎁
+    </p>
+  </div>
+</div>
+
+<footer>Hecho con 💗 para celebrar un día muy especial</footer>
+<script src="main.js"></script>
+
+</body>
+</html>
