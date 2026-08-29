@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños! 🎉</title>
+<style>
+  :root{
+    --rosa: #ffd6e8;
+    --lila: #e0c3fc;
+    --menta: #c8f4de;
+    --durazno: #ffe0b5;
+    --amarillo: #fff6b7;
+    --texto: #5a4a6a;
+    --acento: #ff8fab;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Trebuchet MS', 'Comic Sans MS', sans-serif;
+    background: linear-gradient(135deg, var(--rosa), var(--lila), var(--menta), var(--durazno));
+    background-size: 400% 400%;
+    animation: fondoAnimado 18s ease infinite;
+    color: var(--texto);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  @keyframes fondoAnimado{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  /* Confetti */
+  .confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:16px;
+    opacity:0.85;
+    z-index:0;
+    animation: caer linear infinite;
+    border-radius:3px;
+  }
+  @keyframes caer{
+    0%{ transform: translateY(0) rotate(0deg); }
+    100%{ transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Globos */
+  .globo{
+    position:fixed;
+    bottom:-120px;
+    width:60px;
+    height:75px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity:0.9;
+    z-index:0;
+    animation: flotar linear infinite;
+  }
+  .globo::after{
+    content:"";
+    position:absolute;
+    bottom:-18px;
+    left:50%;
+    width:2px;
+    height:18px;
+    background: rgba(90,74,106,0.4);
+    transform:translateX(-50%);
+  }
+  @keyframes flotar{
+    0%{ transform: translateY(0) translateX(0); }
+    50%{ transform: translateY(-60vh) translateX(20px); }
+    100%{ transform: translateY(-120vh) translateX(-10px); }
+  }
+
+  .contenedor{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    text-align:center;
+  }
+
+  .titulo{
+    font-size: 2.6em;
+    color: var(--acento);
+    text-shadow: 2px 2px 0 #fff, 4px 4px 8px rgba(0,0,0,0.08);
+    margin-bottom: 6px;
+    animation: rebote 2.2s ease-in-out infinite;
+  }
+  @keyframes rebote{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+  }
+
+  .subtitulo{
+    font-size:1.15em;
+    margin-bottom: 30px;
+    color:#7a6690;
+  }
+
+  /* Tarjeta contenedora de secciones */
+  .tarjeta{
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(6px);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(150,120,180,0.25);
+    border: 2px solid rgba(255,255,255,0.6);
+  }
+
+  .tarjeta h2{
+    margin-top:0;
+    color: var(--acento);
+    font-size:1.3em;
+  }
+
+  audio{
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 30px;
+  }
+
+  .mensaje{
+    font-size:1.05em;
+    line-height:1.6;
+  }
+
+  /* ---- Baraja de cartas ---- */
+  .baraja-contenedor{
+    position:relative;
+    height:340px;
+    margin-top: 20px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    perspective: 1200px;
+  }
+
+  .carta{
+    position:absolute;
+    width:150px;
+    height:210px;
+    bottom:0;
+    transform-origin: center bottom;
+    transition: transform 1s cubic-bezier(.34,1.56,.64,1);
+    cursor:pointer;
+    z-index:1;
+  }
+
+  .carta-interior{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(120,90,150,0.35);
+  }
+
+  .carta.volteada .carta-interior{
+    transform: rotateY(180deg);
+  }
+
+  .carta-cara, .carta-dorso{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:14px;
+    backface-visibility: hidden;
+    overflow:hidden;
+    border: 4px solid #fff;
+  }
+
+  .carta-dorso{
+    background:
+      repeating-linear-gradient(45deg, var(--lila) 0 10px, var(--rosa) 10px 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 2.2em;
+  }
+
+  .carta-cara{
+    transform: rotateY(180deg);
+    background:#fff;
+  }
+  .carta-cara img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .carta.agrandada{
+    z-index: 50 !important;
+    transform: translateY(-40px) scale(1.35) rotate(0deg) !important;
+  }
+
+  .boton-accion{
+    display:inline-block;
+    background: var(--acento);
+    color:white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    cursor:pointer;
+    font-weight:bold;
+    border:none;
+    font-size:1em;
+    transition: background 0.2s, transform 0.2s;
+    margin: 10px 0 6px;
+  }
+  .boton-accion:hover{
+    background:#ff6f96;
+    transform: scale(1.05);
+  }
+
+  .pista{
+    font-size:0.85em;
+    color:#8a7aa0;
+    margin-top: 6px;
+  }
+
+  footer{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding: 10px;
+    font-size:0.85em;
+    color:#8a7aa0;
+  }
+
+  @media (max-width:480px){
+    .titulo{font-size:2em;}
+    .carta{width:110px;height:155px;}
+    .baraja-contenedor{height:260px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+  <div class="titulo">🎂 ¡Feliz Cumpleaños, Nombre! 🎉</div>
+  <div class="subtitulo">Un regalito especial para ti ✨</div>
+
+  <div class="tarjeta">
+    <h2>🎵 Música de fondo</h2>
+    <audio id="reproductor" controls loop></audio>
+    <div class="pista">Para cambiar la canción, edita <code>CONFIG.cancion</code> en el código.</div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>📸 Fotos especiales</h2>
+    <button class="boton-accion" id="btnAbrir">Abrir la baraja</button>
+    <div class="baraja-contenedor" id="baraja"></div>
+    <div class="pista">Haz clic en el botón para repartir las cartas, luego toca cada carta para verla en grande. Para cambiar las fotos, edita <code>CONFIG.fotos</code> en el código.</div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>💌 Mensaje</h2>
+    <p class="mensaje" contenteditable="true" spellcheck="false">
+      En este día tan especial, quiero desearte toda la felicidad del mundo.
+      Que este nuevo año de vida esté lleno de alegrías, sueños cumplidos
+      y momentos inolvidables junto a las personas que quieres. ¡Feliz cumpleaños! 🎈🎁
+    </p>
+  </div>
+</div>
+
+<footer>Hecho con 💗 para celebrar un día muy especial</footer>
+
+<script>
+  /* =========================================================
+     CONFIGURACIÓN: EDITA AQUÍ TU CANCIÓN Y TUS FOTOS
+     - "cancion": ruta al archivo de audio (relativa a este HTML)
+     - "fotos": lista de rutas a las imágenes (relativas a este HTML)
+     Ejemplo de estructura de carpetas:
+       /feliz-cumpleanos.html
+       /musica/cancion.mp3
+       /fotos/foto1.jpg
+       /fotos/foto2.jpg
+     ========================================================= */
+  const CONFIG = {
+    cancion: "musica/cancion.mp3",
+    fotos: [
+      "fotos/foto1.jpg",
+      "fotos/foto2.jpg",
+      "fotos/foto3.jpg",
+      "fotos/foto4.jpg",
+      "fotos/foto5.jpg"
+    ]
+  };
+  /* ========================================================= */
+
+  // ---- Cargar canción configurada ----
+  const reproductor = document.getElementById('reproductor');
+  reproductor.src = CONFIG.cancion;
+
+  // ---- Confeti decorativo ----
+  const coloresConfeti = ['#ff8fab','#c8f4de','#e0c3fc','#ffe0b5','#fff6b7'];
+  for(let i=0;i<40;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = coloresConfeti[Math.floor(Math.random()*coloresConfeti.length)];
+    c.style.animationDuration = (5 + Math.random()*6) + 's';
+    c.style.animationDelay = (Math.random()*8) + 's';
+    document.body.appendChild(c);
+  }
+
+  // ---- Globos decorativos ----
+  const coloresGlobo = ['#ffb3c6','#c8f4de','#d9c3fc','#ffe0b5'];
+  for(let i=0;i<8;i++){
+    const g = document.createElement('div');
+    g.className = 'globo';
+    g.style.left = (Math.random()*90) + 'vw';
+    g.style.background = coloresGlobo[Math.floor(Math.random()*coloresGlobo.length)];
+    g.style.animationDuration = (10 + Math.random()*8) + 's';
+    g.style.animationDelay = (Math.random()*10) + 's';
+    document.body.appendChild(g);
+  }
+
+  // ---- Construir la baraja de cartas ----
+  const baraja = document.getElementById('baraja');
+  const btnAbrir = document.getElementById('btnAbrir');
+  const cartas = [];
+
+  CONFIG.fotos.forEach((ruta, i) => {
+    const carta = document.createElement('div');
+    carta.className = 'carta';
+    // Apilado inicial: ligera rotación aleatoria para efecto de mazo
+    const rotInicial = (Math.random()*10 - 5);
+    carta.style.transform = `rotate(${rotInicial}deg)`;
+
+    carta.innerHTML = `
+      <div class="carta-interior">
+        <div class="carta-dorso">🎁</div>
+        <div class="carta-cara"><img src="${ruta}" alt="Foto ${i+1}"></div>
+      </div>
+    `;
+    baraja.appendChild(carta);
+    cartas.push(carta);
+  });
+
+  let abierta = false;
+
+  btnAbrir.addEventListener('click', () => {
+    if(abierta) return;
+    abierta = true;
+    btnAbrir.textContent = "✨ ¡Baraja repartida!";
+    btnAbrir.disabled = true;
+
+    const n = cartas.length;
+    const anguloTotal = Math.min(70, n*14); // grados totales del abanico
+    const inicio = -anguloTotal/2;
+    const paso = n > 1 ? anguloTotal/(n-1) : 0;
+
+    cartas.forEach((carta, i) => {
+      const angulo = inicio + paso*i;
+      setTimeout(() => {
+        carta.style.zIndex = i;
+        carta.style.transform = `rotate(${angulo}deg)`;
+        carta.querySelector('.carta-interior').style.transform = 'rotateY(180deg)';
+        carta.classList.add('volteada');
+      }, i * 180);
+    });
+  });
+
+  // ---- Click en carta individual: agrandar ----
+  baraja.addEventListener('click', (e) => {
+    const carta = e.target.closest('.carta');
+    if(!carta || !abierta) return;
+
+    const yaGrande = carta.classList.contains('agrandada');
+    cartas.forEach(c => c.classList.remove('agrandada'));
+    if(!yaGrande){
+      carta.classList.add('agrandada');
+    }
+  });
+</script>
+
+</body>
+</html>
